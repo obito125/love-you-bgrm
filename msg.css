@@ -1,0 +1,784 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    font-family:Arial, sans-serif;
+
+    background:linear-gradient(
+        135deg,
+        #ffb6d9,
+        #ffd1dc,
+        #ffc0cb,
+        #ffe4e1
+    );
+
+    background-size:400% 400%;
+
+    animation:gradientMove 10s ease infinite;
+
+    padding:20px;
+}
+
+/* Animated Background */
+
+@keyframes gradientMove{
+    0%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+/* Card */
+
+.container{
+    width:100%;
+    max-width:420px;
+
+    text-align:center;
+
+    background:rgba(255,255,255,0.45);
+
+    backdrop-filter:blur(15px);
+
+    padding:40px 25px;
+
+    border-radius:30px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.15);
+
+    z-index:10;
+}
+
+/* Text */
+
+.title{
+    color:#ff2e7a;
+
+    font-size:2rem;
+
+    margin-bottom:20px;
+
+    font-weight:700;
+}
+
+.subtitle{
+    color:#7a3b5c;
+
+    font-size:1.1rem;
+
+    line-height:1.8;
+
+    margin-bottom:35px;
+
+    font-weight:500;
+}
+
+/* Button */
+
+#enterBtn{
+    width:100%;
+    max-width:280px;
+    height:55px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#ff4f8b;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+#enterBtn:hover{
+    transform:scale(1.05);
+}
+
+#enterBtn:active{
+    transform:scale(.97);
+}
+
+/* Floating Hearts */
+
+.hearts{
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    overflow:hidden;
+
+    pointer-events:none;
+}
+
+.hearts span{
+    position:absolute;
+
+    bottom:-50px;
+
+    font-size:24px;
+
+    animation:float 12s linear infinite;
+}
+
+.hearts span:nth-child(1){left:5%;animation-delay:0s;}
+.hearts span:nth-child(2){left:20%;animation-delay:2s;}
+.hearts span:nth-child(3){left:35%;animation-delay:4s;}
+.hearts span:nth-child(4){left:50%;animation-delay:1s;}
+.hearts span:nth-child(5){left:65%;animation-delay:5s;}
+.hearts span:nth-child(6){left:80%;animation-delay:3s;}
+.hearts span:nth-child(7){left:90%;animation-delay:6s;}
+.hearts span:nth-child(8){left:75%;animation-delay:7s;}
+
+@keyframes float{
+    0%{
+        transform:translateY(0);
+        opacity:0;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+#scene2{
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100vh;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:transparent;
+
+    z-index:100;
+}
+
+.message-box{
+    width:100%;
+    max-width:420px;
+
+    text-align:center;
+
+    background:white;
+
+    padding:40px 25px;
+
+    border-radius:30px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.1);
+
+    animation:pop .6s ease;
+}
+
+.message-box h1{
+    color:#e91e63;
+
+    margin-bottom:25px;
+}
+
+.message-box p{
+    color:#6d4c5c;
+
+    font-size:1.1rem;
+
+    line-height:1.8;
+
+    margin-bottom:30px;
+}
+
+#continueBtn{
+    width:100%;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#ff4f8b;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+}
+
+@keyframes pop{
+
+    0%{
+        transform:scale(.8);
+        opacity:0;
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
+
+}
+#scene3{
+    position:fixed;
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:transparent;
+
+    overflow-y:auto;
+
+    z-index:200;
+}
+
+.qualities-box{
+    width:100%;
+    max-width:450px;
+
+    text-align:center;
+}
+
+.qualities-box h1{
+    color:#e91e63;
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+
+    padding:18px;
+
+    border-radius:20px;
+
+    margin-bottom:15px;
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,.08);
+
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+}
+
+.card h3{
+    color:#e91e63;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#6d4c5c;
+}
+
+#nextBtn{
+    margin-top:20px;
+
+    width:100%;
+    height:55px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#ff4f8b;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+}
+#scene4{
+    position:fixed;
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    overflow-y:auto;
+
+    padding:20px;
+
+    background:transparent;
+
+    z-index:300;
+}
+
+.gallery-box{
+    width:100%;
+    max-width:450px;
+    text-align:center;
+}
+
+.gallery-box h1{
+    color:#e91e63;
+    margin-bottom:25px;
+}
+
+.photo-card{
+    background:white;
+
+    padding:15px;
+
+    border-radius:20px;
+
+    margin-bottom:20px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.photo-card img{
+    width:70%;
+    max-width:220px;
+
+    height:280px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+    display:block;
+
+    margin:auto;
+}
+
+.photo-card p{
+    margin-top:10px;
+    color:#6d4c5c;
+}
+#birthdayBtn{
+    width:100%;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:#ff4f8b;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    margin-top:20px;
+
+    transition:.3s;
+}
+
+#birthdayBtn:hover{
+    transform:scale(1.03);
+}
+#scene5{
+    position:fixed;
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    text-align:center;
+
+    background:transparent;
+
+    overflow-y:auto;
+
+    z-index:500;
+}
+
+.birthday-content{
+    width:100%;
+    max-width:500px;
+}
+
+.flower{
+    font-size:50px;
+    margin-bottom:20px;
+
+    animation:floatFlower 3s infinite;
+}
+
+.birthday-line{
+    color:#e91e63;
+}
+
+.line-a{
+    font-size:2rem;
+}
+
+.line-b{
+    font-size:3rem;
+
+    margin-bottom:20px;
+
+    color:#ff2e7a;
+
+    text-shadow:
+    0 0 10px #ff80ab,
+    0 0 20px #ff80ab,
+    0 0 30px #ff80ab;
+}
+
+.celebration{
+    font-size:2rem;
+    margin-bottom:25px;
+}
+
+.birthday-message{
+    color:#6d4c5c;
+
+    line-height:1.9;
+
+    font-size:1.15rem;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.08);
+}
+
+.signature{
+    margin-top:25px;
+
+    color:#ff4f8b;
+
+    font-size:1.2rem;
+
+    font-weight:bold;
+}
+
+@keyframes floatFlower{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+.birthday-hearts{
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    opacity:.25;
+
+    font-size:35px;
+
+    animation:floatBirthday 18s linear infinite;
+
+    pointer-events:none;
+}
+
+@keyframes floatBirthday{
+
+    from{
+        transform:translateY(100vh);
+    }
+
+    to{
+        transform:translateY(-120vh);
+    }
+
+}
+.birthday-photo img{
+    width:180px;
+    height:180px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:6px solid white;
+
+    box-shadow:0 0 30px rgba(255,255,255,.7);
+}
+#letterBtn{
+
+    margin-top:20px;
+
+    padding:12px 25px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:#ff4f8b;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+}
+
+#letterModal{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,.5);
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+    z-index:999;
+}
+
+.letter-box{
+
+    background:white;
+
+    width:100%;
+
+    max-width:500px;
+
+    padding:30px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    position:relative;
+}
+
+.letter-box h2{
+
+    color:#e91e63;
+
+    margin-bottom:20px;
+}
+
+.letter-box p{
+
+    color:#555;
+
+    line-height:1.8;
+}
+
+#closeLetter{
+
+    position:absolute;
+
+    right:15px;
+
+    top:15px;
+
+    cursor:pointer;
+
+    font-size:20px;
+}
+
+
+#floatingWishes{
+    position:fixed;
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:1;
+}
+
+.wish{
+    position:absolute;
+
+    color:#ff4f8b;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    opacity:0;
+
+    animation:floatWish 8s linear forwards;
+}
+
+@keyframes floatWish{
+
+    0%{
+        transform:translateY(0);
+        opacity:0;
+    }
+
+    10%{
+        opacity:.8;
+    }
+
+    100%{
+        transform:translateY(-300px);
+        opacity:0;
+    }
+
+}
+.backBtn{
+    position:absolute;
+
+    top:20px;
+    left:20px;
+
+    border:none;
+
+    background:white;
+
+    color:#ff4f8b;
+
+    padding:10px 18px;
+
+    border-radius:25px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    box-shadow:
+    0 4px 10px rgba(0,0,0,.1);
+}
+.backBtn{
+    z-index:99999 !important;
+    pointer-events:auto !important;
+}
+
+#scene2,
+#scene3,
+#scene4,
+#scene5{
+    pointer-events:auto;
+}
+
+.hearts,
+#floatingWishes,
+.birthday-hearts{
+    pointer-events:none;
+}
+#sparkles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:9999;
+}
+
+.sparkle{
+    position:absolute;
+    font-size:20px;
+    animation:sparkleAnim 1s ease forwards;
+}
+
+@keyframes sparkleAnim{
+
+    0%{
+        transform:scale(0);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-60px) scale(1.5);
+        opacity:0;
+    }
+
+}
+#letterText{
+    white-space:pre-line;
+}
+.welcome-photo{
+    width:180px;
+    height:180px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:5px solid white;
+
+    margin-bottom:20px;
+
+    box-shadow:0 0 25px rgba(255,255,255,.8);
+}
+.scene-photo{
+    width:220px;
+    height:280px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    display:block;
+
+    margin:20px auto;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
